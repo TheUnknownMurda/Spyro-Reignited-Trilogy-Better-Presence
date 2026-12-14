@@ -10,3 +10,4 @@ CLAUDE.md export-ignore
 FINDINGS.md export-ignore
 .gitattributes export-ignore
 .gitignore export-ignore
+*.iss text eol=crlf

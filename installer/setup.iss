@@ -1,4 +1,4 @@
-; Inno Setup recipe of dist\Spyro-Better-Presence-Setup.exe. tools\build_installer.py builds it: it puts the program
+﻿; Inno Setup recipe of dist\Spyro-Better-Presence-Setup.exe. tools\build_installer.py builds it: it puts the program
 ; and Python's official embeddable package (python.org, SHA-256 checked) in build\stage, then runs ISCC on this file.
 ; Modelled on FL Studio Better Presence's installer (installer\setup.iss, MIT, same author).
 ;
