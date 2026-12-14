@@ -63,7 +63,11 @@ Python 3.10+ (3.13 installé), bibliothèque standard seulement, comme `../Dead 
 - Changé à sa demande : son App ID, nom « Spyro™ Reignited Trilogy », grande image = le « S », pas de petite image.
   Discord garde le nom (réponse lue). **Pas encore vu par Sam** : ce nouvel affichage, et s'il y a deux activités.
 - Installateur Inno Setup (`installer/setup.iss`, `tools/build_installer.py`) avec Python embarqué : version de test
-  installée en silencieux et lancée avec succès. Publication GitHub : en cours (dépôt public
-  `TheUnknownMurda/Spyro-Reignited-Trilogy-Better-Presence`, release avec `Spyro-Better-Presence-Setup.exe`).
+  installée en silencieux et lancée avec succès. **Publié** : dépôt public
+  <https://github.com/TheUnknownMurda/Spyro-Reignited-Trilogy-Better-Presence>, release **v1.0.0** avec
+  `Spyro-Better-Presence-Setup.exe` (lien direct du README vérifié : 200, 11 045 417 octets). Pour une nouvelle
+  version : monter `__version__` (`spyro_rpc/__init__.py`), `python tools/build_installer.py`, puis
+  `gh release create vX.Y.Z dist/Spyro-Better-Presence-Setup.exe`. L'assistant de l'installateur (fenêtres, accents)
+  n'a pas encore été vu à l'écran.
 - Pas encore vérifié en jeu : pause, mort, gemmes qui montent, dragon libéré, vol, boss, Spyro 2 et 3, couleurs de
   Sparx, reconnexion après redémarrage de Discord.
