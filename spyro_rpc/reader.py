@@ -239,8 +239,10 @@ class Reader:
         if key != self._scan_key or mono >= self._next_scan:
             self._scan_key, self._next_scan = key, mono + GAME_SCAN_SECONDS
             prefix = f"/LS{game}"
+            # The current level too: once Spyro leaves it, it must still count (seen on 2026-12-14: the total
+            # dropped from 4 600 to 4 400 for 15 s after leaving the Peace Keepers' world)
             self._levels = {path: self._level_data(ue, objmap, path) for path, objmap in chosen.items()
-                            if path.startswith(prefix) and path != s.level}
+                            if path.startswith(prefix)}
         gems, found = current.gems if s.level else 0, Counter(current.found if s.level else {})
         for path, level_data in self._levels.items():
             if path != s.level:

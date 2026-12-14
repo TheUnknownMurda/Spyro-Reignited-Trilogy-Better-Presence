@@ -36,6 +36,11 @@ class RecordedGame(unittest.TestCase):
         self.assertEqual(snap.game_gems, snap.start_treasure + snap.level_gems)
         self.assertEqual(snap.game_found, {"dragons": 38, "eggs": 7})
 
+    def test_the_game_sum_keeps_the_current_level_for_when_spyro_leaves_it(self):
+        snap = self.reader.snapshot(1000.0)
+        self.assertIn(snap.level, self.reader._levels)  # else the total drops until the next full sum
+        self.assertEqual(sum(d.gems for d in self.reader._levels.values()), snap.game_gems)
+
     def test_save_layout_comes_from_reflection_and_matches_the_measures(self):
         self.reader.snapshot(1000.0)
         self.assertEqual(self.reader.layout, SaveLayout())  # SaveLayout's defaults are the values measured by hand
