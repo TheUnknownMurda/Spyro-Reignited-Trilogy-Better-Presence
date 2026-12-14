@@ -22,8 +22,14 @@ GEM_VALUES: dict[int, int] = {TYPES[name]: value for name, value in DATA["gem_va
 FLIGHT_TREASURE: dict[int, int] = {int(k): v for k, v in DATA["flight_treasure"].items()}
 DRAGON_NAMES: dict = DATA["dragons"]
 
-# The game's cover on Steam (portrait: Discord shows its middle, Spyro's horns and eyes)
-COVER_IMAGE = "https://cdn.cloudflare.steamstatic.com/steam/apps/996580/library_600x900.jpg"
+# What Discord shows for the game on its own (application 1124351995663368222): its name and its images (links checked
+# on 2026-12-14). The large image is its icon, the "S" (Sam's choice, 2026-12-14); its square cover (Spyro's face) and
+# the Steam cover stay options (config.json "cover_image").
+OFFICIAL_NAME = "Spyro™ Reignited Trilogy"
+OFFICIAL_ICON = "https://cdn.discordapp.com/app-icons/1124351995663368222/d98b536bcf64a5995984cc1c9afb3f25.png?size=256"
+OFFICIAL_COVER = "https://cdn.discordapp.com/app-icons/1124351995663368222/7a8c79008368017f180486178d75d734.png?size=512"
+STEAM_COVER = "https://cdn.cloudflare.steamstatic.com/steam/apps/996580/library_600x900.jpg"
+COVER_IMAGE = OFFICIAL_ICON  # the default large image
 TWEMOJI = "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/{}.png"
 
 # Who is played, found in the pawn's class names: Spyro's class is BP_CPS1999_Playable_C (measured); the others come

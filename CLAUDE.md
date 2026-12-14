@@ -18,9 +18,12 @@ orbes / talismans du niveau et du jeu, vies, Sparx, pause, cinématique, chargem
 
 ## Décisions de Sam
 
-- 2026-12-14 : **application Discord officielle du jeu** (`1124351995663368222`, une seule carte sur le profil),
-  plutôt que la sienne (`1581824617524240386`, gardée en option dans le README).
-- Carte en français, noms officiels du jeu (hypothèse de l'étape 2, pas contestée). Usage perso pour l'instant.
+- 2026-12-14 (étape 2) : application officielle du jeu (`1124351995663368222`), puis, le même jour, changement :
+  **son application à lui (`1581824617524240386`)**, avec le **nom affiché « Spyro™ Reignited Trilogy »** (champ
+  `name`, accepté par Discord : sa réponse le garde) et la **même grande image que l'app officielle : son icône, le
+  « S »** (préféré à la tête de Spyro). **Pas de petite image** (vies et Sparx passent dans l'info-bulle de l'image).
+- 2026-12-14 : **projet public** sur GitHub, avec un **installateur** que n'importe qui peut lancer (Python embarqué).
+- Carte en français, noms officiels du jeu (hypothèse de l'étape 2, pas contestée).
 
 ## Stack et architecture
 
@@ -51,12 +54,16 @@ Python 3.10+ (3.13 installé), bibliothèque standard seulement, comme `../Dead 
 - `pak_list.py`, `locres_dump.py` : archives du jeu. `build_data.py` : régénère les données (jeu lancé).
 - `record_snapshot.py <fichier.json.gz> "<note>"` : enregistre une lecture réelle pour les tests.
 
-## État actuel (2026-12-14, ~03:45)
+## État actuel (2026-12-14, ~04:05)
 
-- Construit. **54 tests au vert** (dont la vraie mémoire du jeu rejouée), `compileall` OK (ruff/pyflakes absents),
-  `--simulate --dry-run` montre chaque situation.
-- Vérifié sur le PC de Sam : `doctor` tout OK, `--dump` cohérent, total des gemmes calculé = compteur du jeu (4 600),
-  programme lancé pour de vrai (03:42) : connecté à Discord, cartes envoyées, 1,2 % d'un cœur.
-- **Pas encore confirmé par Sam** : la carte vue sur son profil, une seule activité, chaque situation (pause,
-  cinématique, mort, menu, vol, boss), changement visible en ≤ 5 s, carte effacée à la fermeture du jeu, reconnexion
-  après redémarrage de Discord, Spyro 2 et 3, couleurs de Sparx.
+- Construit, **56 tests au vert**, `compileall` OK, `--simulate --dry-run` montre chaque situation.
+- Vérifié sur le PC de Sam : `doctor` tout OK, total des gemmes = compteur du jeu, 1,2 % d'un cœur ; **une seule
+  carte vue par Sam** (app officielle) ; journal : chargement, changement de niveau, menu principal (< 1 s), jeu
+  fermé → carte effacée (1 s).
+- Changé à sa demande : son App ID, nom « Spyro™ Reignited Trilogy », grande image = le « S », pas de petite image.
+  Discord garde le nom (réponse lue). **Pas encore vu par Sam** : ce nouvel affichage, et s'il y a deux activités.
+- Installateur Inno Setup (`installer/setup.iss`, `tools/build_installer.py`) avec Python embarqué : version de test
+  installée en silencieux et lancée avec succès. Publication GitHub : en cours (dépôt public
+  `TheUnknownMurda/Spyro-Reignited-Trilogy-Better-Presence`, release avec `Spyro-Better-Presence-Setup.exe`).
+- Pas encore vérifié en jeu : pause, mort, gemmes qui montent, dragon libéré, vol, boss, Spyro 2 et 3, couleurs de
+  Sparx, reconnexion après redémarrage de Discord.

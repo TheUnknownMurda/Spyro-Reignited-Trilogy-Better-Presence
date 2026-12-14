@@ -1,5 +1,7 @@
 # Spyro Reignited Trilogy · Discord Rich Presence détaillée
 
+**[⬇️ Télécharger l'installateur](https://github.com/TheUnknownMurda/Spyro-Reignited-Trilogy-Better-Presence/releases/latest/download/Spyro-Better-Presence-Setup.exe)** · Windows 10/11 · Spyro Reignited Trilogy (app Xbox / Game Pass, Steam)
+
 Montre sur ton profil Discord où tu en es dans **Spyro Reignited Trilogy**, en direct : le jeu (Spyro 1, 2 ou 3), le
 monde et le niveau avec leurs **noms officiels en français**, les **gemmes, dragons, œufs, orbes et talismans** du
 niveau et de tout le jeu, tes **vies** et la couleur de **Sparx**, le personnage joué (Sheila, Sergent Byrd…), la
@@ -10,15 +12,15 @@ Le jeu est lu **en lecture seule** : aucun mod, rien d'installé dans le dossier
 ses sauvegardes, rien qui part sur Internet à part les images (jaquette et emojis, chargés par Discord).
 
 ```
-Joue à Spyro™ Reignited Trilogy                          [jaquette]  [🐲]
+Joue à Spyro™ Reignited Trilogy                          [le « S » du jeu]
 📍 Collines de pierre · Monde des Artisans               ← details : où
 💎 182/200 · 🐉 3/4 · 🥚 0/1                              ← state : change toutes les 20 s
 12:34 écoulées
 ```
 
-La carte remplace le « Joue à Spyro™ Reignited Trilogy » que Discord affiche tout seul : elle utilise l'application
-Discord officielle du jeu, donc une seule activité sur ton profil. « Joue à » est écrit par Discord, dans la langue de
-chaque personne qui regarde ton profil.
+La carte porte le même nom et la même image que le jeu quand Discord le détecte tout seul (« Spyro™ Reignited
+Trilogy », le « S »), mais avec tout le détail. « Joue à » est écrit par Discord, dans la langue de chaque personne qui
+regarde ton profil.
 
 | Situation | Ligne 1 (`details`) | Ligne 2 (`state`) |
 |---|---|---|
@@ -39,60 +41,74 @@ chaque personne qui regarde ton profil.
 | En pause, sans toucher clavier ni souris depuis 10 min | pareil | 💤 Inactif |
 | Jeu fermé | la carte disparaît | |
 
-Au survol :
-- **grande image** (la jaquette) : le jeu, tes points de compétence et ton temps de jeu, par exemple « Spyro The
-  Dragon · ⭐ 3 points de compétence · ⌛ 2 h 03 de jeu » ;
-- **petite image** (le personnage joué) : « Spyro · ❤️ 26 vies · ✨ Sparx doré ».
+Au survol de l'image : le jeu, le personnage joué (s'il n'est pas Spyro), tes vies, Sparx, tes points de compétence
+et ton temps de jeu, par exemple « Spyro The Dragon · ❤️ 26 vies · ✨ Sparx doré · ⭐ 3 points de compétence · ⌛ 2 h 03
+de jeu ».
 
-## Installation (5 minutes)
+## Installation (2 minutes)
+
+**[⬇️ Télécharger l'installateur (Spyro-Better-Presence-Setup.exe)](https://github.com/TheUnknownMurda/Spyro-Reignited-Trilogy-Better-Presence/releases/latest/download/Spyro-Better-Presence-Setup.exe)**, environ 10 Mo, Python inclus.
 
 ### Ce qu'il te faut
 
-- **Windows 10 ou 11** et **Spyro Reignited Trilogy** sur PC : version de l'**app Xbox / Game Pass** (vérifiée), ou
-  Steam (même jeu, même moteur : devrait marcher, non vérifié).
+- **Windows 10 ou 11** (64 bits) et **Spyro Reignited Trilogy** sur PC : version de l'**app Xbox / Game Pass**
+  (vérifiée), ou Steam (même jeu, même moteur : devrait marcher, non vérifié).
 - **Discord**, l'application de bureau (Stable, PTB ou Canary), ouverte sur le même PC. Discord dans un navigateur ne
   peut pas afficher de jeu.
-- **Python 3.10 ou plus récent** (gratuit). Pas sûr ? Les fichiers `.bat` le vérifient et ouvrent la page de
-  téléchargement s'il manque. Sur <https://www.python.org/downloads/>, coche **« Add python.exe to PATH »** au début
-  de l'installation.
 
-Rien d'autre : pas d'application Discord à créer, pas de mod, pas de compte.
+Rien d'autre : pas de Python à installer (l'installateur apporte le sien, le paquet officiel de python.org), pas
+d'application Discord à créer (le projet a la sienne), pas de mod, pas de compte, pas de droits d'administrateur.
 
 ### Étapes
 
-1. **Mets le dossier** du projet là où il peut rester (par exemple dans `Documents`).
-   *Vérification :* le dossier contient `SpyroRPC.bat`, `Installer.bat` et `Doctor.bat`.
-2. **Lance le jeu** et charge ta partie, puis **double-clique sur `Doctor.bat`**. Il vérifie Python, Discord, le jeu
-   et lit chaque valeur.
-   *Vérification :* la dernière ligne dit « Tout ce qu'il faut est en place. », et les lignes du jeu montrent ton
-   niveau, tes vies, tes gemmes… La toute première fois, « Moteur Unreal trouvé » peut prendre quelques secondes.
-3. **Double-clique sur `Installer.bat`** et réponds `O` pour le démarrage avec Windows.
-   *Vérification :* il affiche « [OK] Il tourne en arrière-plan ».
-4. **Regarde ton profil Discord.**
-   *Vérification :* la carte apparaît en moins d'une minute, et change en moins de 5 secondes quand tu mets en pause.
+1. **Télécharge l'installateur** avec le lien ci-dessus.
+   *Vérification :* `Spyro-Better-Presence-Setup.exe` est dans tes Téléchargements.
+2. **Lance-le.** L'installateur n'est pas signé : Windows peut afficher « Windows a protégé votre ordinateur ».
+   Clique sur « Informations complémentaires », puis « Exécuter quand même ». Laisse « Démarrer avec Windows » coché et
+   clique sur Installer.
+   *Vérification :* le menu Démarrer contient un dossier **Spyro Better Presence**.
+3. **Lance le jeu** et charge ta partie, avec Discord ouvert.
+   *Vérification :* ton profil Discord montre la carte en moins d'une minute, et elle change en moins de 5 secondes
+   quand tu mets en pause. Un doute : **Doctor** dans le menu Démarrer vérifie tout et lit chaque valeur du jeu.
 
-Tu préfères voir ce qui se passe ? Au lieu de l'étape 3, double-clique sur **`SpyroRPC.bat`** avant de jouer : une
-console affiche chaque carte envoyée ; Ctrl+C ou la fermeture de la fenêtre efface la carte.
+Pour **mettre à jour**, lance simplement l'installateur d'une version plus récente : tes réglages sont gardés.
+Pour **désinstaller** : Paramètres Windows > Applications > Spyro Better Presence > Désinstaller.
+
+### Sans installateur (avec Python)
+
+Si tu as déjà **Python 3.10 ou plus récent** (<https://www.python.org/downloads/>, avec « Add python.exe to PATH »),
+tu peux aussi télécharger le code (*Code > Download ZIP* sur GitHub), le décompresser là où il peut rester, puis :
+
+1. **`Doctor.bat`**, jeu lancé : *vérification :* la dernière ligne dit « Tout ce qu'il faut est en place. »
+2. **`Installer.bat`**, et `O` pour le démarrage avec Windows : *vérification :* « [OK] Il tourne en arrière-plan ».
+
+Tu préfères voir ce qui se passe ? Double-clique sur **`SpyroRPC.bat`** avant de jouer (ou « Lancer avec la
+console » dans le menu Démarrer) : une console affiche chaque carte envoyée ; Ctrl+C ou la fermeture de la fenêtre
+efface la carte.
 
 ## Ça ne marche pas ?
 
 | Symptôme | Solution |
 |---|---|
 | Rien sur Discord | Discord doit être l'application de bureau, ouverte. Dans Discord : Paramètres > Confidentialité des activités > « Partager mon activité » activé. Lance `Doctor.bat`. |
-| Deux activités Spyro sur le profil | Normalement il n'y en a qu'une (application officielle du jeu). Si tu as mis ton propre `client_id`, Discord affiche aussi le jeu qu'il détecte : Paramètres > Jeux enregistrés, retire Spyro Reignited Trilogy. |
+| Deux activités Spyro sur le profil | Discord détecte aussi le jeu tout seul et ajoute sa propre activité. Dans Discord : Paramètres > Jeux enregistrés (ou Confidentialité des activités), retire Spyro Reignited Trilogy de la liste ou désactive son affichage. Autre solution : `"client_id": "1124351995663368222"` dans `config.json` (l'application officielle du jeu : une seule carte d'office). |
 | « Lancement du jeu » ne change pas | Le moteur du jeu n'est pas encore trouvé : attends la fin du lancement. Si ça dure, le jeu est peut-être lancé en administrateur : relance-le normalement. `Doctor.bat` le dit. |
 | Une info manque (vies, gemmes…) | Elle était illisible à ce moment (menu, chargement). `Doctor.bat` montre chaque valeur lue. |
 | Images absentes | Discord met parfois quelques minutes à charger une image la première fois. |
 | L'antivirus se plaint | Le programme lit la mémoire du jeu (lecture seule), ce qui peut intriguer un antivirus. Ajoute une exception pour le dossier du projet. |
-| La carte reste après la fermeture du jeu | Elle disparaît en 2 secondes. Sinon, ferme `SpyroRPC.bat` ou lance `Desinstaller.bat`. |
+| La carte reste après la fermeture du jeu | Elle disparaît en 2 secondes. Sinon, ferme `SpyroRPC.bat`, ou désinstalle. |
+| « Windows a protégé votre ordinateur » | L'installateur n'est pas signé (un certificat coûte cher) : « Informations complémentaires » > « Exécuter quand même ». Son empreinte SHA-256 est donnée avec chaque version, sur la page des versions. |
 
 Le journal est dans `%LOCALAPPDATA%\SpyroRPC\spyrorpc.log` (taille limitée).
 
 ## Désinstaller
 
-Double-clique sur **`Desinstaller.bat`** : il arrête le programme, retire le démarrage avec Windows et propose de
-supprimer le journal. Ensuite tu peux supprimer le dossier. Rien n'a jamais été écrit dans le jeu ni dans ses
-sauvegardes.
+Installé avec l'installateur : Paramètres Windows > Applications > **Spyro Better Presence** > Désinstaller. Il arrête
+le programme, retire le démarrage avec Windows et propose de supprimer tes réglages et le journal.
+
+Installé à la main : double-clique sur **`Desinstaller.bat`**, puis supprime le dossier.
+
+Rien n'a jamais été écrit dans le jeu ni dans ses sauvegardes.
 
 ## Ce qui est affiché
 
@@ -138,18 +154,18 @@ programme relit `config.json` dès que tu l'enregistres : pas besoin de le relan
 
 | Clé | Défaut | Rôle |
 |---|---|---|
-| `client_id` | `"1124351995663368222"` | Application Discord. Par défaut celle de Discord pour le jeu : la carte remplace « Joue à … ». Ton application `"1581824617524240386"` marche aussi, mais ajoute une deuxième activité (voir « Ça ne marche pas ? »). |
+| `client_id` | `"1581824617524240386"` | Application Discord de ce projet (« Spyro Reignited Trilogy »). `"1124351995663368222"` : celle que Discord a pour le jeu, qui remplace son activité au lieu d'en ajouter une (voir « Ça ne marche pas ? »). |
 | `language` | `"fr"` | Langue de la carte : `"fr"`, `"en"`, ou `"auto"` (celle de Windows). |
-| `title` | `"app"` | `"game"` : « Joue à Spyro The Dragon » (le jeu de la trilogie) au lieu de « Joue à Spyro™ Reignited Trilogy ». |
+| `title` | `"official"` | Le nom après « Joue à » : `"official"` = « Spyro™ Reignited Trilogy » (le nom du jeu chez Discord) ; `"app"` = le nom de l'application Discord utilisée ; `"game"` = le jeu de la trilogie (« Spyro The Dragon »…). |
 | `status_display` | `"name"` | Ce que la liste des membres montre à côté de ton nom : `"name"` (le jeu), `"state"` ou `"details"`. |
 | `timer` | `"session"` | `"session"` : temps depuis le lancement du jeu ; `"level"` : depuis l'entrée dans le niveau ; `"none"` : pas de chrono. |
 | `emoji` | `true` | Les emojis repères (📍 💎 🐉…). |
 | `images` | `true` | Les images de la carte. |
-| `cover_image` | `""` | Lien `https://` de la grande image ; vide : la jaquette Steam du jeu. |
+| `cover_image` | `""` | Lien `https://` de la grande image ; vide : le « S » du jeu. Autres images prêtes : la tête de Spyro `https://cdn.discordapp.com/app-icons/1124351995663368222/7a8c79008368017f180486178d75d734.png?size=512`, la jaquette Steam `https://cdn.cloudflare.steamstatic.com/steam/apps/996580/library_600x900.jpg`. |
 | `game_images` | `{}` | Une grande image par jeu : `{"1": "https://…", "2": "https://…", "3": "https://…"}`. |
-| `character_images` | `true` | La petite image du personnage joué (emojis Twemoji : 🐲 Spyro, 🦘 Sheila, 🐧 Sergent Byrd, 🦍 Bentley, 🐒 Agent 9, ✨ Sparx). |
+| `character_images` | `false` | `true` : une petite image du personnage joué (emojis Twemoji : 🐲 Spyro, 🦘 Sheila, 🐧 Sergent Byrd, 🦍 Bentley, 🐒 Agent 9, ✨ Sparx), et les vies et Sparx passent dans son info-bulle. |
 | `buttons` | `[]` | Jusqu'à 2 boutons : `[{"label": "Le jeu", "url": "https://…"}]`. Tu ne vois pas tes propres boutons, les autres oui. |
-| `state_rotation` | `["level", "game"]` | Ce qui alterne en ligne 2 : `"level"` (le niveau), `"game"` (tout le jeu), `"vitals"` (vies et Sparx, qui quittent alors l'info-bulle). |
+| `state_rotation` | `["level", "game"]` | Ce qui alterne en ligne 2 : `"level"` (le niveau), `"game"` (tout le jeu), `"vitals"` (vies et Sparx, qui quittent alors l'info-bulle de l'image). |
 | `rotate_seconds` | `20` | Secondes entre deux lignes (5 au moins). |
 | `idle_minutes` | `10` | Minutes en pause sans clavier ni souris avant « Inactif ». |
 | `show_world` | `true` | Le monde après le niveau en ligne 1. |
@@ -171,6 +187,7 @@ Dans une console ouverte dans le dossier du projet (ou en ajoutant l'option apr�
 | `python -m spyro_rpc -v` | Journalise chaque valeur qui change. |
 | `python -m spyro_rpc doctor` | Comme `Doctor.bat`. |
 | `python -m unittest discover -s tests` | Les tests (un faux Discord, jamais le tien ; la mémoire du vrai jeu, enregistrée). |
+| `python tools/build_installer.py` | Construit l'installateur (`dist/`) : le programme + le Python officiel embarquable (empreinte SHA-256 vérifiée), avec Inno Setup 6. |
 
 Les sondes de la reconnaissance sont dans `tools/` : `ue_probe.py` (classes, propriétés et objets du jeu, en lecture
 seule), `save_probe.py` (la sauvegarde en mémoire), `pak_list.py` et `locres_dump.py` (les archives du jeu),
@@ -193,8 +210,9 @@ seule), `save_probe.py` (la sauvegarde en mémoire), `pak_list.py` et `locres_du
 ## Licences
 
 Code sous licence MIT (`LICENSE`). Projet de fan, **non affilié à Activision ni à Toys for Bob** ; Spyro et ses noms
-sont des marques d'Activision. Les noms affichés sont lus dans le jeu installé ; la jaquette vient de Steam ; les
-emojis viennent de **Twemoji** (<https://github.com/jdecked/twemoji>, graphismes sous licence CC-BY 4.0).
+sont des marques d'Activision. Les noms affichés sont lus dans le jeu installé ; l'image est celle que Discord a pour
+le jeu (chargée par Discord, pas redistribuée) ; les emojis facultatifs viennent de **Twemoji**
+(<https://github.com/jdecked/twemoji>, graphismes sous licence CC-BY 4.0).
 
 Repris de mes autres projets (MIT) : le client Discord, la détection du jeu, l'installation, `truncate()` et les tests
 de **Dead Rising 2 Off The Record Better Presence** (eux-mêmes issus de L4D2, FL Studio et Dead by Daylight Better

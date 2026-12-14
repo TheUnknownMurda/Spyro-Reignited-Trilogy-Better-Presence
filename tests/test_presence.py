@@ -59,7 +59,16 @@ class Situations(unittest.TestCase):
     def test_images_and_tooltips(self):
         a, _ = card(state())
         assets = a["assets"]
+        # Sam's choice: the official app's cover, no small image; the vitals go to the cover's tooltip
         self.assertEqual(assets["large_image"], data.COVER_IMAGE)
+        self.assertEqual(assets["large_text"], "Spyro The Dragon · ❤️ 26 vies · ✨ Sparx doré · "
+                                               "⭐ 3 points de compétence · ⌛ 2 h 00 de jeu")
+        self.assertNotIn("small_image", assets)
+        self.assertEqual(a["name"], "Spyro™ Reignited Trilogy")  # the official app's name, on Sam's application
+
+    def test_small_character_image_when_asked(self):
+        a, _ = card(state(), character_images=True)
+        assets = a["assets"]
         self.assertEqual(assets["large_text"], "Spyro The Dragon · ⭐ 3 points de compétence · ⌛ 2 h 00 de jeu")
         self.assertEqual(assets["small_text"], "Spyro · ❤️ 26 vies · ✨ Sparx doré")
         self.assertTrue(assets["small_image"].endswith("/1f432.png"))
@@ -99,7 +108,8 @@ class Situations(unittest.TestCase):
                           level_found={"eggs": 2}), now=1000.0)
         self.assertEqual(a["details"], "📍 Alpe de Sheila · Monde de l'Aube printanière")
         self.assertEqual(a["state"], "💎 300/400 · 🥚 2/3")
-        self.assertEqual(a["assets"]["small_text"], "Sheila · ❤️ 26 vies")  # Sparx only with Spyro
+        self.assertEqual(a["assets"]["large_text"], "Spyro: Year of the Dragon · Sheila · ❤️ 26 vies · "
+                                                    "⭐ 3 points de compétence · ⌛ 2 h 00 de jeu")  # Sparx: Spyro only
 
     def test_unknown_level_falls_back_to_the_game(self):
         a, _ = card(state(level="/LS999_Unknown/Maps/", game=1))
@@ -123,7 +133,7 @@ class Settings(unittest.TestCase):
     def test_vitals_in_the_rotation_leave_the_tooltip(self):
         a, _ = card(state(), state_rotation=["vitals"])
         self.assertEqual(a["state"], "❤️ 26 vies · ✨ Sparx doré")
-        self.assertEqual(a["assets"]["small_text"], "Spyro")
+        self.assertEqual(a["assets"]["large_text"], "Spyro The Dragon · ⭐ 3 points de compétence · ⌛ 2 h 00 de jeu")
 
     def test_timer_choices(self):
         self.assertEqual(card(state(), timer="level")[0]["timestamps"], {"start": 950})
@@ -132,6 +142,7 @@ class Settings(unittest.TestCase):
     def test_title_per_game_and_status_display(self):
         a, _ = card(state(), title="game", status_display="details")
         self.assertEqual((a["name"], a["status_display_type"]), ("Spyro The Dragon", 2))
+        self.assertNotIn("name", card(state(), title="app")[0])  # the Discord application's own name
 
     def test_custom_images_and_buttons(self):
         a, _ = card(state(), game_images={"1": "https://example.com/s1.png"}, character_images=False,

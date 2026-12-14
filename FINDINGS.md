@@ -163,6 +163,29 @@ la réflexion les remplace.
 - Enregistrement pour les tests : `tests/fixtures/s1_doctor_shemp_in_play.json.gz` (6 595 blocs lus, 232 Ko ; aucun
   pseudo dedans, vérifié par recherche).
 
+## Carte, installateur — vérifié (2026-12-14, 03:50-04:05)
+
+- Sam voit **une seule carte** sur son profil (application officielle, 03:46). Puis, à sa demande : son application
+  `1581824617524240386` + champ `name` « Spyro™ Reignited Trilogy » + grande image = icône de l'app officielle (le
+  « S », `…/app-icons/1124351995663368222/d98b536bcf64a5995984cc1c9afb3f25.png?size=256`, 256 × 256 au plus) ; pas
+  de petite image. La réponse de Discord à `SET_ACTIVITY` **garde** `"name": "Spyro™ Reignited Trilogy"`,
+  `"application_id": "1581824617524240386"` et l'image passée par son proxy (`mp:external/…`). Une ou deux
+  activités avec l'application de Sam (Discord détecte aussi le jeu) : **pas encore vu par Sam**.
+- L'app officielle a aussi une couverture carrée (tête de Spyro, `7a8c79008368017f180486178d75d734`, 233 × 233) :
+  gardée en option.
+- Journal du programme : Pacifiques → **Canyon aride** (« ⏳ Chargement… » 03:47:59, en jeu 03:48:30, 400/400,
+  4/4 dragons) → retour ; **menu principal** 04:00:18 (carte « Menu principal | Décide à quel jeu Spyro jouer »
+  envoyée en 32 ms) ; **jeu fermé** 04:00:25 → « Carte effacée » dans la seconde.
+- Défaut trouvé et corrigé : le total du jeu perdait le niveau qu'on vient de quitter pendant 15 s (4 400 au lieu de
+  4 600), le niveau courant n'étant pas gardé dans la somme complète.
+- Installateur : Python 3.13.14 embarquable de python.org, SHA-256
+  `90b4e5b9898b72d744650524bff92377c367f44bd5fbd09e3148656c080ad907` = celle publiée sur la page de la version.
+  Version de test (`--test` : sans raccourcis ni entrée dans les applications Windows) installée en silencieux dans
+  un dossier temporaire : code de sortie 0, `python.exe -m spyro_rpc --simulate --dry-run` et `Doctor.bat` de la
+  copie installée marchent avec le Python embarqué (`sys.path` = python313.zip, python, dossier du programme).
+  Piège : sous Git Bash, `/VERYSILENT` devient `C:/Program Files/Git/VERYSILENT` (conversion de chemins MSYS) et
+  l'assistant s'ouvre : lancer avec `MSYS_NO_PATHCONV=1`.
+
 ## Reste à mesurer en jeu
 
 1. Les gemmes ramassées se mettent-elles à jour **tout de suite** dans `gemCollectionMap` ? (173 lus en plein

@@ -9,6 +9,7 @@
     python -m spyro_rpc install         Installer.bat: start with Windows, start now
     python -m spyro_rpc uninstall       Desinstaller.bat: stop, remove the start with Windows, clean up
     python -m spyro_rpc startup on|off  start (or not) silently with Windows
+    python -m spyro_rpc stop            stop the copy running in the background (the installer uses it)
 """
 
 from __future__ import annotations
@@ -221,7 +222,8 @@ def run_startup(action: str) -> int:
 # ------------------------------------------------------------------------------------------------ main
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="spyro_rpc", description="Rich Presence Discord pour Spyro Reignited Trilogy")
-    ap.add_argument("command", nargs="?", choices=["run", "install", "uninstall", "doctor", "startup"], default="run")
+    ap.add_argument("command", nargs="?", choices=["run", "install", "uninstall", "doctor", "startup", "stop"],
+                    default="run")
     ap.add_argument("action", nargs="?", choices=["on", "off"])
     ap.add_argument("--dry-run", action="store_true", help="calcule la carte sans l'envoyer")
     ap.add_argument("--simulate", action="store_true", help="fausse partie qui passe par toutes les situations")
@@ -241,6 +243,9 @@ def main(argv: list[str] | None = None) -> int:
         return install.run_uninstall()
     if args.command == "startup":
         return run_startup(args.action or "on")
+    if args.command == "stop":
+        print("Programme arrêté." if install.stop_running() else "Le programme ne tournait pas.")
+        return 0
 
     console = sys.stdout is not None
     setup_logging(args.verbose, console=console and not (args.simulate and args.dry_run))

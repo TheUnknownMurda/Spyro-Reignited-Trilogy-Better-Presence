@@ -21,7 +21,8 @@ class Config(unittest.TestCase):
     def test_defaults(self):
         cfg, problems = config.validate({})
         self.assertEqual(problems, [])
-        self.assertEqual(cfg["client_id"], "1124351995663368222")  # the game's official Discord application
+        self.assertEqual(cfg["client_id"], "1581824617524240386")  # Sam's Discord application (his choice)
+        self.assertEqual((cfg["title"], cfg["character_images"]), ("official", False))
         self.assertEqual((cfg["language"], cfg["state_rotation"]), ("fr", ["level", "game"]))
 
     def test_bad_values_fall_back_with_a_message(self):
@@ -31,9 +32,9 @@ class Config(unittest.TestCase):
             "game_images": {"4": "https://a.png"}, "cover_image": "http://insecure.png", "mystery": 1,
             "client_id": 123, "_comment": "ok"})
         self.assertEqual((cfg["language"], cfg["timer"], cfg["rotate_seconds"], cfg["emoji"], cfg["title"]),
-                         ("fr", "session", 5, True, "app"))
+                         ("fr", "session", 5, True, "official"))
         self.assertEqual((cfg["buttons"], cfg["game_images"], cfg["cover_image"]), ([], {}, ""))
-        self.assertEqual(cfg["client_id"], config.OFFICIAL_CLIENT_ID)
+        self.assertEqual(cfg["client_id"], config.SAM_CLIENT_ID)
         self.assertEqual(len(problems), 10)  # rotate_seconds 1 is valid, only raised to 5
         self.assertTrue(any('"mystery"' in p for p in problems))
 
@@ -137,7 +138,7 @@ class MainLoop(unittest.TestCase):
             self.assertIn(card["state"], ("💎 173/300 · 🐉 0/1", f"🏆 Total : 💎 4{chr(0x202F)}473/14{chr(0x202F)}000"
                                                                 f" · 🐉 38/80 · 🥚 7/12"))
             self.assertEqual(card["timestamps"], {"start": 1000})
-            self.assertEqual(card["assets"]["small_text"], "Spyro · ❤️ 26 vies · ✨ Sparx bleu")
+            self.assertIn("❤️ 26 vies · ✨ Sparx bleu", card["assets"]["large_text"])
             with mock.patch.object(app_mod.system, "find_game", return_value=None):
                 a._next_game_check = 0
                 a.step()
@@ -160,7 +161,7 @@ class MainLoop(unittest.TestCase):
             a._next_config_check = a.sender.sent_at = 0  # don't wait: the next check, the next card
             a.step()
             self.assertEqual(a.client.last["details"], "📍 Doctor Shemp · Peace Keepers World")
-            self.assertEqual(a.cfg["client_id"], config.OFFICIAL_CLIENT_ID)  # only at the next start
+            self.assertEqual(a.cfg["client_id"], config.SAM_CLIENT_ID)  # only at the next start
             path.write_text('{"language": "f', encoding="utf-8")  # half saved
             a._next_config_check = 0
             a.step()

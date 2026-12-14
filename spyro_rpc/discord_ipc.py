@@ -99,6 +99,7 @@ class DiscordClient:
         self.user = ""  # the user's Discord name, once connected
         self.error = ""  # why Discord refused the connection or the last activity, if it did
         self.sent_count = 0
+        self._name_warned = False
         self._wanted = None  # the activity to show, or None
         self._sent = None  # the activity Discord shows
         self._pipe = None
@@ -230,6 +231,13 @@ class DiscordClient:
         else:
             self.error = ""
             log.info("Carte envoyée : %s | %s", activity.get("details", ""), activity.get("state", ""))
+            # What Discord kept: it may ignore some fields (the name, for an application that isn't the game's)
+            kept = _dict(reply.get("data"))
+            if activity.get("name") and kept.get("name") and kept["name"] != activity["name"] and not self._name_warned:
+                self._name_warned = True
+                log.warning("Discord affiche le nom de l'application (« %s ») au lieu de « %s ».", kept["name"],
+                            activity["name"])
+            log.debug("Réponse de Discord : %s", json.dumps(kept, ensure_ascii=False))
 
     def _disconnect(self):
         if self._pipe is not None:

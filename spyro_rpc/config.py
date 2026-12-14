@@ -16,10 +16,11 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "config.json"
 EXAMPLE_PATH = ROOT / "config.example.json"
 
-OFFICIAL_CLIENT_ID = "1124351995663368222"  # Discord's own "Spyro™ Reignited Trilogy" (Sam's choice, 2026-12-14)
+SAM_CLIENT_ID = "1581824617524240386"  # Sam's application "Spyro Reignited Trilogy" (Sam's choice, 2026-12-14)
+OFFICIAL_CLIENT_ID = "1124351995663368222"  # Discord's own "Spyro™ Reignited Trilogy" (detectable list)
 ROTATION_ITEMS = ("level", "game", "vitals")
 TIMERS = ("session", "level", "none")
-TITLES = ("app", "game")
+TITLES = ("official", "app", "game")
 STATUS_DISPLAY = ("name", "state", "details")
 LANGUAGES = ("fr", "en", "auto")
 
@@ -27,16 +28,16 @@ STARTER = {"_comment": "Tes réglages. Mets ici seulement les clés que tu veux 
                        "README > Configuration)."}
 
 DEFAULTS: dict = {
-    "client_id": OFFICIAL_CLIENT_ID,
+    "client_id": SAM_CLIENT_ID,
     "language": "fr",
-    "title": "app",
+    "title": "official",  # the name shown after "Joue à": the official app's "Spyro™ Reignited Trilogy"
     "status_display": "name",
     "timer": "session",
     "emoji": True,
     "images": True,
-    "cover_image": "",  # empty: the game's cover on Steam
+    "cover_image": "",  # empty: the official app's icon, the "S" (Sam's choice)
     "game_images": {},  # {"1": "https://…", "2": "https://…", "3": "https://…"}
-    "character_images": True,
+    "character_images": False,  # Sam's choice (2026-12-14): no small image
     "buttons": [],
     "state_rotation": ["level", "game"],
     "rotate_seconds": 20,

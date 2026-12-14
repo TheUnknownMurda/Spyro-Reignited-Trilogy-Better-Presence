@@ -1,15 +1,15 @@
 {
   "_comment": "Copie des valeurs par défaut. Toutes les clés sont facultatives : recopie dans config.json seulement celles que tu changes (README > Configuration).",
-  "client_id": "1124351995663368222",
+  "client_id": "1581824617524240386",
   "language": "fr",
-  "title": "app",
+  "title": "official",
   "status_display": "name",
   "timer": "session",
   "emoji": true,
   "images": true,
   "cover_image": "",
   "game_images": {},
-  "character_images": true,
+  "character_images": false,
   "buttons": [],
   "state_rotation": [
     "level",

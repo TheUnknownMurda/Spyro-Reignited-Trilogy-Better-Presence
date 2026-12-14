@@ -3,8 +3,11 @@
     details     = where: the level and its world ("📍 Collines de pierre · Monde des Artisans"), or the main menu
     state       = what moves: a strong state (cutscene, pause, respawn, event, boss fight) or a rotating line
                   (this level's counters, the whole game's counters, lives and Sparx)
-    large image = the game's cover; tooltip: which game, skill points, time played
-    small image = who is played (Spyro, Sheila…); tooltip: who, lives, Sparx
+    large image = the official app's cover; tooltip: which game, who is played (when not Spyro), lives, Sparx,
+                  skill points, time played
+    small image = off by default (Sam's choice): with "character_images", who is played, and the vitals move to
+                  its tooltip
+    name        = "Spyro™ Reignited Trilogy", the official app's name, whatever the Discord application used
 Nothing is written twice between the lines and the tooltips (README "Ce qui est affiché").
 """
 
@@ -182,10 +185,15 @@ def _rotation(s: GameState, cfg: dict, lang: str) -> list[str]:
     return [line for line in lines if line]
 
 
-def _large_text(s: GameState, cfg: dict, lang: str) -> str:
+def _large_text(s: GameState, cfg: dict, lang: str, with_vitals: bool) -> str:
     info = data.GAMES.get(str(s.game)) if s.game else None
     parts = [info["title"] if info else "Spyro Reignited Trilogy"]
     if info and s.phase in ("play", "loading"):
+        character = data.CHARACTERS.get(s.character or "")
+        if with_vitals:  # no small image: who is played (when not Spyro) and the vitals come here
+            if character and s.character != "spyro" and cfg["show_character"]:
+                parts.append(_name(character["name"], lang))
+            parts.append(vitals_line(s, cfg, lang))
         if cfg["show_skill_points"] and s.skill_points:
             parts.append(_e(cfg, "skill_points") + plural(lang, "skill_points", s.skill_points))
         if cfg["show_time_played"] and s.time_played and s.time_played >= 60:
@@ -225,21 +233,20 @@ def build_activity(s: GameState, cfg: dict, lang: str, now: float, idle: float =
         game_images = cfg.get("game_images") or {}
         assets["large_image"] = _url(game_images.get(str(s.game))) or _url(cfg.get("cover_image")) \
             or data.COVER_IMAGE
-        assets["large_text"] = _large_text(s, cfg, lang)
         info = data.CHARACTERS.get(s.character or "")
-        if info and cfg["show_character"] and s.phase in ("play", "loading"):
-            small = [_name(info["name"], lang)]
-            if "vitals" not in cfg["state_rotation"]:
-                small.append(vitals_line(s, cfg, lang))
-            assets["small_text"] = _join(small)
-            if cfg["character_images"]:
-                assets["small_image"] = data.TWEMOJI.format(info["emoji"])
-            else:
-                assets.pop("small_text")
+        small = cfg["character_images"] and cfg["show_character"] and info and s.phase in ("play", "loading")
+        vitals_in_rotation = "vitals" in cfg["state_rotation"]
+        assets["large_text"] = _large_text(s, cfg, lang, with_vitals=not small and not vitals_in_rotation)
+        if small:
+            assets["small_image"] = data.TWEMOJI.format(info["emoji"])
+            assets["small_text"] = _join([_name(info["name"], lang),
+                                          None if vitals_in_rotation else vitals_line(s, cfg, lang)])
 
     activity["details"] = truncate(details)
     activity["state"] = truncate(state)
-    if cfg["title"] == "game" and s.game and str(s.game) in data.GAMES:
+    if cfg["title"] == "official":
+        activity["name"] = data.OFFICIAL_NAME  # "Joue à Spyro™ Reignited Trilogy", like the game on its own
+    elif cfg["title"] == "game" and s.game and str(s.game) in data.GAMES:
         activity["name"] = truncate(data.GAMES[str(s.game)]["title"])
     start = s.level_start if cfg["timer"] == "level" and s.level_start else s.session_start
     if cfg["timer"] != "none" and start:
