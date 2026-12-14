@@ -107,9 +107,7 @@ TMap<"LS1xx_ART_MASTER", TMap<EInventoryType, int>> pour **les 101 niveaux des 3
 Avec rouge 1, vert 2, bleu/violet S2 5, or 10, violet S1/magenta 25 (valeurs **non vérifiées** en jeu), on obtient des
 totaux ronds : LS102 = 200, LS201 = 400, LS301 = 400, LS337 = 5000. Les gemmes ramassées de LS102 (49/38/15) = 200.
 
-**À éclaircir en jeu** : la somme des gemmes de la section [0] (13 niveaux) donne **3 700**, alors que
-`levelStartingTreasure` vaut **4 300**. Soit des gemmes sont comptées ailleurs (coffres, objets `EIT_Treasure`), soit
-`levelStartingTreasure` n'est pas le total affiché. Il faut comparer au compteur du jeu.
+Écart 3 700 / 4 300 : **réglé** (les 600 viennent des deux niveaux de vol terminés, voir « Lecture en direct »).
 
 ### Tables de niveaux : `World.GameState._gameLevelMaps` = `LevelMapTableG1/G2/G3` (LevelMapStruct)
 
@@ -140,10 +138,36 @@ BoredBanana ; référencé par `LiveSplit.AutoSplitters.xml`). Pointeurs fixes p
 choisi, la vie de Ripto et de la Sorcière. Leurs adresses ne valent pas pour la version Xbox (module de 0x5AC1000) ;
 la réflexion les remplace.
 
+## Lecture en direct par le programme — vérifié (2026-12-14, 03:30-03:45, Sam joue)
+
+- `spyro_rpc/reader.py` sur le vrai jeu : Pacifiques → **Docteur Shemp** (173 gemmes sur 300, `levelStartingTreasure`
+  4 300, total calculé **4 473 = 4 300 + 173**) → retour aux Pacifiques (`levelStartingTreasure` **4 600** = total
+  calculé **4 600**, dragons 38 → **39**). Le total des gemmes calculé est donc exactement celui du jeu.
+- Valeurs des gemmes lues dans le jeu (`Default__BP_Loot_BASE_C.InventoryLootToValue_Map`) : RedGem 1, GreenGem 2,
+  BlueGem 5, YellowGem 10, PurpleGem 25, S2RedGem 1, S2GreenGem 2, S2PurpleGem 5, S2YellowGem 10, S2MagentaGem 25.
+- Totaux par jeu (somme de `PhasmidGameInventoryMonitor` + niveaux de vol) : Spyro 1 = **14 000** gemmes, 80 dragons,
+  12 œufs ; Spyro 2 = **10 000**, 64 orbes, 14 talismans ; Spyro 3 = **20 000**, 150 œufs (149 + 1 bonus).
+- **Niveaux de vol de Spyro 1 = 300 gemmes** : 3 700 (gemmes des 13 niveaux) + 2 vols finis × 300 = 4 300 =
+  `levelStartingTreasure`. Circuits de Spyro 2 et 3 = 400 (déduit : (10 000 − 8 400) / 4, non mesuré).
+- Les objets `EIT_Treasure` de la sauvegarde sont des orbes de vie et des coffres 1-Up, pas des gemmes.
+- Santé de Sparx (`PhasmidHealthSystemAttributeSet.HealthCurrent`, max 4) : **4 → 3 → 2** pendant le jeu de Sam
+  (coups reçus, couleurs non vues à l'écran). Vies (`Global`, Life count) : 26, 25, 26. Temps de jeu (`TimePlayed`) :
+  5 761 → 7 237 → 7 428 s, mis à jour quand le jeu sauvegarde (pas chaque seconde).
+- Niveau de vol (sauvegarde) : 5 récompenses `S1FlightReward` (paramètres 3, 1, 5, 4, 20 = Plane, Barrel, Chest, Arch,
+  AllInOne) + `FlightResult` « best time » 104,24 s (Vol de jour) et 87,12 s (Vol périlleux).
+- Coût : première recherche du moteur 2,8 s (277 806 lectures, une seule fois par version du jeu : ensuite le cache),
+  puis **185 lectures et 1 ms par lecture** ; le programme lancé pour de vrai : **1,20 % d'un cœur** (mesuré sur 30 s).
+- Programme lancé pour de vrai (`python -m spyro_rpc -v`, 03:42) : « Connecté à Discord », cartes envoyées toutes les
+  15-20 s en alternant « 💎 200/200 · 🐉 3/3 · 🥚 1/1 » et « 🏆 Total : 💎 4 600/14 000 · 🐉 39/80 · 🥚 7/12 ».
+  Carte vue sur le profil : **pas encore confirmée par Sam**.
+- Enregistrement pour les tests : `tests/fixtures/s1_doctor_shemp_in_play.json.gz` (6 595 blocs lus, 232 Ko ; aucun
+  pseudo dedans, vérifié par recherche).
+
 ## Reste à mesurer en jeu
 
-1. Les gemmes ramassées se mettent-elles à jour **tout de suite** dans `gemCollectionMap` (ou au point de passage) ?
-2. Le total affiché par le jeu (4 300 ou 3 700 ?) et ce que contient `levelStartingTreasure`.
+1. Les gemmes ramassées se mettent-elles à jour **tout de suite** dans `gemCollectionMap` ? (173 lus en plein
+   niveau : probable, à confirmer en regardant le compteur bouger.)
+2. ~~Le total affiché par le jeu~~ : réglé, voir plus haut (4 600 = 4 600).
 3. Chaque état : menu principal, choix du jeu, chargement, pause, cinématique, mort/réapparition, vol, boss.
 4. Spyro 2 (orbes, talismans) et Spyro 3 (œufs, personnages) : sections de sauvegarde et classes de pion.
 5. Coût CPU d'une lecture complète par seconde.

@@ -18,28 +18,45 @@ orbes / talismans du niveau et du jeu, vies, Sparx, pause, cinématique, chargem
 
 ## Décisions de Sam
 
-- 2026-12-14 : application Discord de Sam **1581824617524240386** (« Spyro Reignited Trilogy », icône, aucun Art Asset).
-  Discord détecte aussi le jeu (app officielle 1124351995663368222) : choix à confirmer (voir État actuel).
+- 2026-12-14 : **application Discord officielle du jeu** (`1124351995663368222`, une seule carte sur le profil),
+  plutôt que la sienne (`1581824617524240386`, gardée en option dans le README).
+- Carte en français, noms officiels du jeu (hypothèse de l'étape 2, pas contestée). Usage perso pour l'instant.
 
-## Stack et architecture (prévues, étape 2 en attente d'OK)
+## Stack et architecture
 
 Python 3.10+ (3.13 installé), bibliothèque standard seulement, comme `../Dead Rising 2 Off The Record Better Presence`.
 
-- Source principale : **mémoire du jeu en lecture seule** via la réflexion Unreal (GNames / GObjects trouvés par leur
-  forme, propriétés trouvées par leur nom). Rien d'installé dans le dossier du jeu, aucune adresse codée en dur.
-- Données : noms FR/EN tirés des `.locres` du jeu, tables de niveaux, totaux par niveau (générés par `tools/`).
-- Repris (MIT, même auteur) : `discord_ipc.py` de Dead Rising 2 OTR, lecture mémoire 64 bits de Crash N. Sane Trilogy.
+- `spyro_rpc/memory.py` : ouverture en lecture seule (`PROCESS_VM_READ | PROCESS_QUERY_LIMITED_INFORMATION`, sans
+  administrateur, même pour la version Xbox), base de l'image par le PEB, sections PE lues en mémoire ; `Recorder` /
+  `Replay` pour enregistrer une lecture réelle et la rejouer dans les tests.
+- `spyro_rpc/unreal.py` : réflexion UE 4.19 (GNames, GEngine trouvés par leur forme dans `.data`, cache
+  `%LOCALAPPDATA%\SpyroRPC\unreal_cache.json` par version), propriétés par nom, disposition des TMap calculée.
+- `spyro_rpc/reader.py` : `Snapshot` (état du jeu, niveau, Sparx, vies, compteurs du niveau et du jeu) en lisant
+  `GameState` et la sauvegarde en mémoire (`_falconSaveGame`) ; somme de tout le jeu toutes les 15 s.
+- `spyro_rpc/data.py` + `data/game_data.json` (généré par `tools/build_data.py`, jeu lancé) : 101 niveaux, mondes,
+  noms FR/EN, totaux, valeurs des gemmes, personnages.
+- `spyro_rpc/state.py` : `Tracker` (phases, niveau, événements de 20 s : dragon libéré avec son nom, œuf, orbe,
+  talisman, point de compétence, toutes les gemmes, défi de vol).
+- `spyro_rpc/presence.py` : fonction pure état → carte ; `truncate()` unique.
+- `spyro_rpc/app.py` : boucle (lecture 1/s), `Sender` (important ≤ 5 s, le reste 15 s), relecture de `config.json`.
+- Repris (MIT, même auteur) : `discord_ipc.py`, `system.py`, `install.py`, `Sender`, `truncate()`, faux Discord de
+  Dead Rising 2 OTR ; lecture 64 bits inspirée de Crash N. Sane Trilogy.
+- Lanceurs : `SpyroRPC.bat`, `Doctor.bat`, `Installer.bat`, `Desinstaller.bat`.
 
-## Outils de reconnaissance (`tools/`)
+## Outils (`tools/`)
 
 - `ue_probe.py` : `info`, `names`, `classes`, `props`, `objects`, `dump <0xADR | World.Chemin.Vers[0].Objet>`, `world`,
-  `enum`, `floatmap`, `itemmap`, `table`, `watch`. Cache des adresses : `%LOCALAPPDATA%\SpyroRPC\ue_probe_cache.json`.
+  `enum`, `floatmap`, `itemmap`, `table`, `watch`.
 - `save_probe.py summary | level <regex>` : sauvegarde gardée en mémoire, par niveau.
-- `pak_list.py <pak> [filtre]`, `locres_dump.py <pak> <fichier> <sortie.jsonl>` : archives du jeu.
+- `pak_list.py`, `locres_dump.py` : archives du jeu. `build_data.py` : régénère les données (jeu lancé).
+- `record_snapshot.py <fichier.json.gz> "<note>"` : enregistre une lecture réelle pour les tests.
 
-## État actuel (2026-12-14)
+## État actuel (2026-12-14, ~03:45)
 
-- Étape 1 (reconnaissance) faite, résultats dans `FINDINGS.md`. Étape 2 présentée à Sam : **en attente de son OK**.
-- Questions ouvertes pour Sam : ID Discord (le sien = deux activités tant que Discord détecte aussi le jeu, ou
-  l'officiel = une seule carte) ; images (jaquette Steam par défaut).
-- Rien n'est encore construit ni testé (pas de code de production).
+- Construit. **54 tests au vert** (dont la vraie mémoire du jeu rejouée), `compileall` OK (ruff/pyflakes absents),
+  `--simulate --dry-run` montre chaque situation.
+- Vérifié sur le PC de Sam : `doctor` tout OK, `--dump` cohérent, total des gemmes calculé = compteur du jeu (4 600),
+  programme lancé pour de vrai (03:42) : connecté à Discord, cartes envoyées, 1,2 % d'un cœur.
+- **Pas encore confirmé par Sam** : la carte vue sur son profil, une seule activité, chaque situation (pause,
+  cinématique, mort, menu, vol, boss), changement visible en ≤ 5 s, carte effacée à la fermeture du jeu, reconnexion
+  après redémarrage de Discord, Spyro 2 et 3, couleurs de Sparx.
